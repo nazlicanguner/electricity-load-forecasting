@@ -224,3 +224,6 @@ __marimo__/
 
 # Raw dataset
 /data/
+
+# Academic submission export
+/electricity_load_forecasting_final.html
