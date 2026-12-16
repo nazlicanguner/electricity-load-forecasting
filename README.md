@@ -1,274 +1,180 @@
-# \# Electricity Load Forecasting
+﻿# Electricity Load Forecasting
 
-# 
+An end-to-end machine learning project investigating the impact of customer cohort selection on short-term electricity load forecasting.
 
-# An end-to-end machine learning project investigating the impact of customer cohort selection on short-term electricity load forecasting.
+## Project Overview
 
-# 
+Accurate electricity load forecasting is important for energy planning and resource allocation. However, changes in the customer base can introduce distribution shifts and make forecasting more challenging.
 
-# \## Project Overview
+This project investigates whether a fixed customer cohort provides more predictable electricity consumption patterns than a changing customer population.
 
-# 
+## Dataset
 
-# Accurate electricity load forecasting is important for energy planning and resource allocation. However, changes in the customer base can introduce distribution shifts and make forecasting more challenging.
+The project uses the [ElectricityLoadDiagrams20112014 dataset](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014) from the UCI Machine Learning Repository.
 
-# 
+- 370 electricity customers
 
-# This project investigates whether a fixed customer cohort provides more predictable electricity consumption patterns than a changing customer population.
+- 51.9 million consumption measurements
 
-# 
+- 15-minute measurement intervals
 
-# \## Dataset
+- Data collected between 2011 and 2014
 
-# 
+Two customer groups are compared:
 
-# The project uses the \[ElectricityLoadDiagrams20112014 dataset](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014) from the UCI Machine Learning Repository.
+- **All Customers:** All 370 customers, including customers with later activation.
 
-# 
+- **Fixed Cohort:** 158 customers with positive consumption recorded before February 2011.
 
-# \- 370 electricity customers
+## Methodology
 
-# \- 51.9 million consumption measurements
+The machine learning pipeline includes:
 
-# \- 15-minute measurement intervals
+1. Data quality assessment and customer activation analysis
 
-# \- Data collected between 2011 and 2014
+2. Customer cohort selection
 
-# 
+3. Hourly load aggregation and exploratory data analysis
 
-# Two customer groups are compared:
+4. Time-series feature engineering using lag features, rolling averages and calendar variables
 
-# 
+5. Chronological train-test splitting
 
-# \- \*\*All Customers:\*\* All 370 customers, including customers with later activation.
+6. Persistence and seasonal naive baseline models
 
-# \- \*\*Fixed Cohort:\*\* 158 customers with positive consumption recorded before February 2011.
+7. Random Forest and Gradient Boosting regression
 
-# 
+8. Hyperparameter tuning with GridSearchCV and TimeSeriesSplit
 
-# \## Methodology
+9. Evaluation on an unseen test set
 
-# 
+10. Daylight saving time sensitivity analysis
 
-# The machine learning pipeline includes:
+11. Model explainability using impurity-based and permutation feature importance
 
-# 
+## Key Results
 
-# 1\. Data quality assessment and customer activation analysis
+Gradient Boosting achieved the best forecasting performance for both customer groups.
 
-# 2\. Customer cohort selection
+| Metric | All Customers | Fixed Cohort |
+|---|---:|---:|
+| MAE (kW) | 4,140.62 | 1,570.27 |
+| RMSE (kW) | 5,936.90 | 2,220.40 |
+| Normalized MAE | 1.85% | 1.52% |
+| MAE improvement over seasonal baseline | 47.21% | 53.52% |
 
-# 3\. Hourly load aggregation and exploratory data analysis
+### Main Findings
 
-# 4\. Time-series feature engineering using lag features, rolling averages and calendar variables
+- The fixed customer cohort achieved lower normalized forecasting errors.
 
-# 5\. Chronological train-test splitting
+- Gradient Boosting outperformed Random Forest and both baseline models on the test set.
 
-# 6\. Persistence and seasonal naive baseline models
+- Changes in the customer population were associated with higher validation errors during periods of distribution shift.
 
-# 7\. Random Forest and Gradient Boosting regression
+- Historical electricity consumption was the most informative source of predictive features.
 
-# 8\. Hyperparameter tuning with GridSearchCV and TimeSeriesSplit
+## Technologies
 
-# 9\. Evaluation on an unseen test set
+- Python 3.14.7
 
-# 10\. Daylight saving time sensitivity analysis
+- Jupyter Notebook
 
-# 11\. Model explainability using impurity-based and permutation feature importance
+- NumPy
 
-# 
+- Pandas
 
-# \## Key Results
+- Scikit-learn
 
-# 
+- Matplotlib
 
-# Gradient Boosting achieved the best forecasting performance for both customer groups.
+- Seaborn
 
-# 
+- Git and GitHub
 
-# | Metric | All Customers | Fixed Cohort |
+## Installation and Usage
 
-# |---|---:|---:|
+Clone the repository:
 
-# | MAE (kW) | 4,140.62 | 1,570.27 |
+```bash
 
-# | RMSE (kW) | 5,936.90 | 2,220.40 |
+git clone https://github.com/nazlicanguner/electricity-load-forecasting.git
 
-# | Normalized MAE | 1.85% | 1.52% |
+cd electricity-load-forecasting
 
-# | MAE improvement over seasonal baseline | 47.21% | 53.52% |
+```
 
-# 
+Create a virtual environment:
 
-# \### Main Findings
+```bash
 
-# 
+python -m venv .venv
 
-# \- The fixed customer cohort achieved lower normalized forecasting errors.
+```
 
-# \- Gradient Boosting outperformed Random Forest and both baseline models on the test set.
+Activate the environment on Windows:
 
-# \- Changes in the customer population were associated with higher validation errors during periods of distribution shift.
+```powershell
 
-# \- Historical electricity consumption was the most informative source of predictive features.
+.\.venv\Scripts\Activate.ps1
 
-# 
+```
 
-# \## Technologies
+On macOS or Linux:
 
-# 
+```bash
 
-# \- Python 3.14.7
+source .venv/bin/activate
 
-# \- Jupyter Notebook
+```
 
-# \- NumPy
+Install the dependencies:
 
-# \- Pandas
+```bash
 
-# \- Scikit-learn
+python -m pip install -r requirements.txt
 
-# \- Matplotlib
+```
 
-# \- Seaborn
+Download the dataset from the UCI Machine Learning Repository, extract the archive and place `LD2011_2014.txt` inside a `data` directory in the project root.
 
-# \- Git and GitHub
+Launch Jupyter Notebook:
 
-# 
+```bash
 
-# \## Installation and Usage
+python -m notebook
 
-# 
+```
 
-# Clone the repository:
+Open `electricity_load_forecasting_final.ipynb` and run all cells.
 
-# 
+Note: Hyperparameter tuning is computationally intensive and may take considerable time depending on the available hardware.
 
-# ```bash
+## Limitations and Future Work
 
-# git clone https://github.com/nazlicanguner/electricity-load-forecasting.git
+- The two customer cohorts represent different forecasting targets.
 
-# cd electricity-load-forecasting
+- Weather conditions and public holidays are not included as external features.
 
-# ```
+- The dataset contains daylight saving time irregularities.
 
-# 
+- Further validation on recent electricity consumption data is required before production deployment.
 
-# Create a virtual environment:
+Future work could explore customer-specific forecasting, additional external variables and model retraining strategies to address distribution shifts.
 
-# 
+## Repository Structure
 
-# ```bash
+- `electricity_load_forecasting_final.ipynb` — Final machine learning pipeline, analysis and results
 
-# python -m venv .venv
+- `requirements.txt` — Python package dependencies
 
-# ```
+- `README.md` — Project documentation
 
-# 
+- `.gitignore` — Excluded files and directories
 
-# Activate the environment on Windows:
+The raw dataset and virtual environment are excluded from version control.
 
-# 
+## Dataset Reference
 
-# ```powershell
+Trindade, A. (2015). ElectricityLoadDiagrams20112014. UCI Machine Learning Repository.
 
-# .\\.venv\\Scripts\\Activate.ps1
-
-# ```
-
-# 
-
-# On macOS or Linux:
-
-# 
-
-# ```bash
-
-# source .venv/bin/activate
-
-# ```
-
-# 
-
-# Install the dependencies:
-
-# 
-
-# ```bash
-
-# python -m pip install -r requirements.txt
-
-# ```
-
-# 
-
-# Download the dataset from the UCI Machine Learning Repository, extract the archive and place `LD2011\_2014.txt` inside a `data` directory in the project root.
-
-# 
-
-# Launch Jupyter Notebook:
-
-# 
-
-# ```bash
-
-# python -m notebook
-
-# ```
-
-# 
-
-# Open `electricity\_load\_forecasting\_final.ipynb` and run all cells.
-
-# 
-
-# Note: Hyperparameter tuning is computationally intensive and may take considerable time depending on the available hardware.
-
-# 
-
-# \## Limitations and Future Work
-
-# 
-
-# \- The two customer cohorts represent different forecasting targets.
-
-# \- Weather conditions and public holidays are not included as external features.
-
-# \- The dataset contains daylight saving time irregularities.
-
-# \- Further validation on recent electricity consumption data is required before production deployment.
-
-# 
-
-# Future work could explore customer-specific forecasting, additional external variables and model retraining strategies to address distribution shifts.
-
-# 
-
-# \## Repository Structure
-
-# 
-
-# \- `electricity\_load\_forecasting\_final.ipynb` — Final machine learning pipeline, analysis and results
-
-# \- `requirements.txt` — Python package dependencies
-
-# \- `README.md` — Project documentation
-
-# \- `.gitignore` — Excluded files and directories
-
-# 
-
-# The raw dataset and virtual environment are excluded from version control.
-
-# 
-
-# \## Dataset Reference
-
-# 
-
-# Trindade, A. (2015). ElectricityLoadDiagrams20112014. UCI Machine Learning Repository.
-
-# 
-
-# https://doi.org/10.24432/C58C86
-
+https://doi.org/10.24432/C58C86
